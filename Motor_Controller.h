@@ -1,8 +1,16 @@
+#include <Arduino.h>
+#include <Wire.h>
+#include <Adafruit_MotorShield.h>
+const int STOP = 0;
+const int ADVANCE = 1;
+const int REVERSE = 2;
+
+
 class Motors {
 public:
   void motorSetup();
   void motorLoop();
-  bool wait();
+  bool changeState();
   void turnLeft();
   void turnRight();
   void pivotLeft();
@@ -13,8 +21,12 @@ public:
 
 
 private:
-  int motorSpeed = 0;
+  int state = STOP;
+  int motorSpeed = 255;
   int time = 0;
-  const int delay = 1000;
+  const int waitTime = 1000;
   int timeSinceDelay;
+  Adafruit_MotorShield AFMS = Adafruit_MotorShield();
+  Adafruit_DCMotor *lMotor;
+  Adafruit_DCMotor *rMotor;
 };
