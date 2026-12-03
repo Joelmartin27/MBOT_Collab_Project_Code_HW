@@ -1,6 +1,10 @@
 #include <Arduino.h>
 #include <Wire.h>
 #include <Adafruit_MotorShield.h>
+
+#ifndef motorFile
+#define motorFile
+
 const int STOP = 0;
 const int ADVANCE = 1;
 const int REVERSE = 2;
@@ -30,3 +34,5 @@ private:
   Adafruit_DCMotor *lMotor;
   Adafruit_DCMotor *rMotor;
 };
+
+#endif

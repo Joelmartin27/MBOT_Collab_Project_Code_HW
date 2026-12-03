@@ -23,6 +23,7 @@ void loop() {
   if (communicationmanager.hasCentral()) {
   communicationmanager.updateCOCharacteristic(co2Sensor);
   communicationmanager.updatePHCharacteristic(phsensor);
+  communicationmanager.getMotorInput(motorController);
   }
 
   // delay(100);
@@ -30,5 +31,5 @@ void loop() {
   int ph = phsensor.read();
   Serial.println(ph);
 
-  motorController.motorLoop();
+  // motorController.motorLoop();
 }
