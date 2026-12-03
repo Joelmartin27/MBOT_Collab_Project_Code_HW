@@ -26,15 +26,10 @@ public:
   }
 
   bool hasCentral() {
-    // if (central) return true;
-    // listen for Bluetooth® Low Energy peripherals to connect:
     central = BLE.central();
 
     // if a central is connected to peripheral:
     if (central) {
-      // Serial.print("Connected to central: ");
-      // print the central's MAC address:
-      // Serial.println(central.address());
       return true;
     }
     return false;

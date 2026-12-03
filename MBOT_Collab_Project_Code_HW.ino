@@ -21,8 +21,8 @@ void loop() {
   int pollution = co2Sensor.read();
   Serial.println(pollution);
   if (communicationmanager.hasCentral()) {
-    communicationmanager.updateCOCharacteristic(co2Sensor);
-    communicationmanager.updatePHCharacteristic(phsensor);
+  communicationmanager.updateCOCharacteristic(co2Sensor);
+  communicationmanager.updatePHCharacteristic(phsensor);
   }
 
   // delay(100);
